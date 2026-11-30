@@ -1,0 +1,446 @@
+/* RESPONSIF: dimuat paling akhir. Mengatur tampilan HP, iPad/tablet, laptop, dan PC layar besar.
+   Tingkatan layout dashboard:
+   1. HP portrait  (<= 760px)        : navigasi bar bawah (bisa digeser bila menu tidak muat)
+   2. Tablet / HP landscape          : sidebar ringkas (rail) berisi ikon + label
+        - 761px-1024px (iPad portrait & landscape)
+        - tinggi <= 500px landscape (HP diputar)
+   3. Laptop (1025px-1439px)         : sidebar penuh
+   4. PC (>= 1440px)                 : sidebar penuh, font lebih besar, lebar konten dibatasi        */
+
+/* ---------- Dasar semua perangkat ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  background:
+    radial-gradient(#c3c6cc 1px, transparent 1px) 0 0/16px 16px,
+    var(--white);
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+.btn,
+.tab,
+.nv,
+.topic,
+summary {
+  touch-action: manipulation;
+}
+
+.win.st {
+  min-width: 0;
+}
+.in,
+.row > div {
+  min-width: 0;
+}
+.m,
+.li > div,
+.card,
+.topic b,
+summary,
+details p,
+.mh {
+  overflow-wrap: anywhere;
+}
+.topics {
+  grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr));
+}
+.steps {
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+}
+
+/* Tab kategori: geser ke samping bila tidak muat, jangan menumpuk/menyempit */
+.tabs {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 1px;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+.tab {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* Modal: tidak boleh lebih tinggi dari layar, isi bisa di-scroll */
+.ov {
+  overflow: auto;
+  padding: 12px;
+}
+.ov > .win {
+  max-height: calc(100dvh - 24px);
+}
+
+/* Login: bisa di-scroll saat layar pendek (HP landscape / keyboard terbuka), tidak terpotong lagi */
+#desktop.center {
+  display: flex;
+  overflow: auto;
+  padding: 12px;
+  overscroll-behavior: contain;
+}
+#desktop.center > .win {
+  margin: auto;
+  flex: none;
+}
+
+/* Area aman (notch, Dynamic Island, home indicator) */
+#desktop {
+  bottom: calc(36px + env(safe-area-inset-bottom, 0px));
+}
+#taskbar {
+  height: calc(36px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: max(6px, env(safe-area-inset-left));
+  padding-right: max(6px, env(safe-area-inset-right));
+}
+#shell {
+  padding-top: max(14px, env(safe-area-inset-top));
+  padding-right: max(14px, env(safe-area-inset-right));
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
+  padding-left: max(14px, env(safe-area-inset-left));
+}
+
+/* Layar sentuh: target lebih besar, input 16px agar iOS tidak zoom otomatis saat fokus */
+@media (pointer: coarse) {
+  .in,
+  select.in,
+  textarea.in {
+    font-size: 16px;
+  }
+  .btn {
+    min-height: 40px;
+  }
+  .btn.sm {
+    min-height: 34px;
+    padding: 4px 12px;
+  }
+  .tab {
+    min-height: 38px;
+  }
+  .ck input {
+    width: 22px;
+    height: 22px;
+  }
+  .tbtn {
+    width: 28px;
+    height: 26px;
+  }
+  summary {
+    padding: 4px 0;
+  }
+}
+@media (hover: none) {
+  .nv:hover svg {
+    transform: none;
+  }
+  .topic:hover {
+    transform: none;
+    box-shadow: inset 1px 1px var(--dark);
+  }
+  .btn:hover {
+    filter: none;
+  }
+}
+
+/* ---------- Laptop ke atas: konten chat 2 kolom hanya bila cukup lebar ---------- */
+@media (max-width: 1199px) {
+  .chatwrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .chatside {
+    display: none;
+  }
+  .chips.only-narrow {
+    display: flex;
+  }
+}
+@media (max-width: 1100px) {
+  .grid2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- PC layar besar ---------- */
+#shell {
+  max-width: 1760px;
+  margin-inline: auto;
+}
+@media (min-width: 1440px) {
+  body {
+    font-size: 15px;
+  }
+  .muted {
+    font-size: 13px;
+  }
+  #shell {
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 18px;
+    padding-top: max(18px, env(safe-area-inset-top));
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+  }
+  .nv {
+    padding: 11px 12px;
+  }
+  .mc {
+    max-width: min(78%, 720px);
+  }
+  .chatwrap {
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 16px;
+  }
+  .hero {
+    padding: 22px 26px;
+  }
+  .hero p {
+    max-width: 60ch;
+  }
+  .wb {
+    padding: 14px;
+    gap: 10px;
+  }
+}
+@media (min-width: 1920px) {
+  body {
+    font-size: 16px;
+  }
+  .muted {
+    font-size: 14px;
+  }
+  #shell {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+  .tb {
+    font-size: 10px;
+    padding: 5px 6px 5px 8px;
+  }
+}
+
+/* ---------- Tablet (iPad) & HP landscape: sidebar ringkas ikon + label ---------- */
+@media (min-width: 761px) and (max-width: 1024px),
+  (max-height: 500px) and (orientation: landscape) {
+  #shell {
+    grid-template-columns: 78px minmax(0, 1fr);
+    gap: 10px;
+    padding-top: max(10px, env(safe-area-inset-top));
+    padding-right: max(10px, env(safe-area-inset-right));
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+    padding-left: max(10px, env(safe-area-inset-left));
+  }
+  .brand {
+    justify-content: center;
+    padding: 8px 4px;
+  }
+  .brand b {
+    display: none;
+  }
+  .me {
+    justify-content: center;
+    padding: 6px;
+  }
+  .me div {
+    display: none;
+  }
+  .nv {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 8px 2px;
+    font-size: 10px;
+    text-align: center;
+  }
+  .nv:hover svg {
+    transform: none;
+  }
+  .nv span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* HP diputar (layar pendek): hemat tinggi */
+@media (max-height: 500px) and (orientation: landscape) {
+  #shell {
+    gap: 8px;
+    padding-top: max(6px, env(safe-area-inset-top));
+    padding-bottom: max(6px, env(safe-area-inset-bottom));
+  }
+  .brand,
+  .me {
+    display: none;
+  }
+  #nav {
+    gap: 4px;
+  }
+  .nv {
+    padding: 4px 2px;
+    gap: 2px;
+    font-size: 9px;
+  }
+  .nv svg {
+    width: 18px;
+    height: 18px;
+  }
+  .sbar {
+    display: none;
+  }
+  .wb {
+    padding: 8px;
+    gap: 6px;
+  }
+  .chips.only-narrow {
+    display: none;
+  }
+  .loginbot,
+  #desktop.center .muted {
+    display: none;
+  }
+}
+
+/* ---------- HP portrait: navigasi bar bawah ---------- */
+@media (max-width: 760px) and (orientation: portrait),
+  (max-width: 760px) and (min-height: 501px) {
+  #shell {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) 0
+      env(safe-area-inset-left);
+    max-width: none;
+  }
+  #main {
+    flex: 1;
+    order: 1;
+  }
+  #side {
+    order: 2;
+    flex: none;
+    flex-direction: row;
+    background: var(--face);
+    border-top: 1px solid var(--ink);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .brand,
+  .me {
+    display: none;
+  }
+  /* menu lebih banyak daripada lebar layar -> bar bisa digeser, label tetap terbaca */
+  #nav {
+    flex: 1;
+    flex-direction: row;
+    gap: 3px;
+    padding: 4px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  #nav::-webkit-scrollbar {
+    display: none;
+  }
+  .nv {
+    flex: 1 0 64px;
+    width: auto;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 2px;
+    font-size: 10px;
+    text-align: center;
+  }
+  .nv svg {
+    width: 20px;
+    height: 20px;
+  }
+  .nv span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .nv.first-act {
+    margin-top: 0;
+  }
+  #page {
+    border-radius: 0;
+    border-width: 0 0 1px;
+  }
+  .wb {
+    padding: 10px;
+  }
+  .toast {
+    left: 8px;
+    right: 8px;
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    text-align: center;
+  }
+  .sbar #stat {
+    display: none;
+  }
+
+  .hero {
+    padding: 12px;
+    gap: 10px;
+  }
+  .herobot {
+    padding: 5px;
+  }
+  .herobot svg {
+    width: 48px;
+    height: 48px;
+  }
+  .mc {
+    max-width: 88%;
+  }
+  /* chip saran: satu baris yang bisa digeser, hemat tinggi layar */
+  .chips.only-narrow {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .chips.only-narrow::-webkit-scrollbar {
+    display: none;
+  }
+  .chips.only-narrow .btn {
+    flex: none;
+  }
+}
+
+/* Tabel admin di HP: tetap terbaca (bisa digeser) dan kolom aksi selalu terlihat di kanan */
+@media (max-width: 760px) {
+  .tbl {
+    min-width: 540px;
+  }
+  .tbl th:last-child,
+  .tbl td:last-child {
+    position: sticky;
+    right: 0;
+    background: #fff;
+    box-shadow: -1px 0 0 #ccc;
+  }
+  .tbl th:last-child {
+    background: var(--gray);
+  }
+}
+
+/* HP kecil */
+@media (max-width: 420px) {
+  .stats:has(> .card:nth-child(4)) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hero h2 {
+    font-size: 11px;
+  }
+}
+@media (max-width: 360px) {
+  .btn {
+    padding: 5px 9px;
+  }
+  .tb {
+    font-size: 8px;
+  }
+}
